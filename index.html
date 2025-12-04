@@ -28,9 +28,186 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.0.0/jquery.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-modal/0.9.1/jquery.modal.min.js"></script>
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-modal/0.9.1/jquery.modal.min.css" />
+
     </head>
 
 <body>
+    <!-- GET THAT JOB Book Promo START -->
+        <div id="promoPopup" class="popup-overlay">
+        <div class="popup-box">
+            <button class="close-btn" id="closePopup">&times;</button>
+            <!-- PROMO IMAGE -->
+            <div class="popup-image">
+            <img src="/img/BookCover.png" alt="Promo Image">
+            </div>
+            <h2 class="popup-title">Get Your Copy Now!</h2>
+
+            <div class="popup-buttons">
+            <a href="https://z4s1a73z.forms.app/paulabayoniii" class="popup-btn">Pay via GCash</a>
+            <a href="https://payhip.com/b/DEsFP" class="popup-btn">Pay via Card/PayPal</a>
+            </div>
+        </div>
+        </div>
+
+        <style>
+        /* Force popup overlay to stay fixed and centered */
+        #promoPopup.popup-overlay {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            z-index: 99999 !important;
+            pointer-events: auto !important;
+        }
+        #promoPopup .popup-box {
+            position: relative !important;
+            margin: 0 auto !important;
+        }
+        
+        /* ------------------------------
+        POPUP OVERLAY
+        --------------------------------*/
+        .popup-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.55);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity .4s ease, visibility .4s ease;
+        z-index: 9999;
+        }
+
+        .popup-overlay.show {
+        opacity: 1;
+        visibility: visible;
+        }
+
+        /* ------------------------------
+        POPUP BOX
+        --------------------------------*/
+        .popup-box {
+        background: #ffffff;
+        width: 360px;
+        padding: 28px 30px;
+        border-radius: 14px;
+        position: relative;
+        text-align: center;
+        animation: fadeUp .4s ease forwards;
+        }
+
+        @keyframes fadeUp {
+        from { transform: translateY(20px); opacity: 0; }
+        to   { transform: translateY(0); opacity: 1; }
+        }
+
+        /* ------------------------------
+        CLOSE BUTTON
+        --------------------------------*/
+        .close-btn {
+        position: absolute;
+        right: 14px;
+        top: 12px;
+        font-size: 26px;
+        color: #222;
+        background: none;
+        border: none;
+        cursor: pointer;
+        transition: transform .2s ease, opacity .2s ease;
+        }
+
+        .close-btn:hover {
+        transform: scale(1.15);
+        opacity: 0.7;
+        }
+
+        .close-btn:active {
+        transform: scale(0.9);
+        opacity: 0.5;
+        }
+
+        /* ------------------------------
+        IMAGE
+        --------------------------------*/
+        .popup-image img {
+        width: 100%;
+        max-width: 240px;
+        margin: 0 auto 15px auto;
+        display: block;
+        }
+
+        /* ------------------------------
+        TITLE
+        --------------------------------*/
+        .popup-title {
+        margin: 20px 0 25px 0;
+        font-size: 22px;
+        font-weight: 700;
+        color: #111;
+        }
+
+        /* ------------------------------
+        BUTTONS
+        --------------------------------*/
+        .popup-buttons {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        }
+
+        .popup-btn {
+        padding: 10px 18px;
+        background: #f79726;
+        color: #fff;
+        text-decoration: none !important;
+        font-weight: 600;
+        border-radius: 8px;
+        display: inline-block;
+        transition: background .2s ease, transform .15s ease;
+        }
+
+        /* hover effect */
+        .popup-btn:hover {
+        background: #f8c550;
+        transform: translateY(-2px);
+        text-decoration: none !important;
+        }
+
+        /* click effect */
+        .popup-btn:active {
+        transform: translateY(1px) scale(0.96);
+        }
+        </style>
+
+        <script>
+        // Fade in on page load
+        window.addEventListener("load", () => {
+        document.getElementById("promoPopup").classList.add("show");
+        });
+
+        // Close function
+        function closePopup() {
+        const popup = document.getElementById("promoPopup");
+        popup.style.opacity = "0";
+        popup.style.visibility = "hidden";
+        }
+
+        // Close when clicking X
+        document.getElementById("closePopup").addEventListener("click", closePopup);
+
+        // Optional: close when clicking a button
+        document.querySelectorAll(".popup-btn").forEach(btn => {
+        btn.addEventListener("click", closePopup);
+        });
+        </script>
+        <!-- GET THAT JOB Book Promo END -->
+
     <div class="header">
         <div class="container">
             <nav class="navbar navbar-inverse" role="navigation">
@@ -245,33 +422,42 @@
                         <div class="section-heading">
                             <h4>Projects</h4>
                             <div class="line-dec"></div>
-                            <p>PaulTech is aimed to utilize technology in the hopes of helping the world recover from the recent global crisis. Below are what we're currently working on. Check them out, enjoy! 
+                            <p>PaulTech strives to use technology with a purpose — creating solutions that uplift lives, empower communities, and spark positive change. Here are our projects, explore and enjoy! 
                             </p>
                             <ul class="tabs clearfix" data-tabgroup="first-tab-group">
-                                <li><a href="#tab1" class="active">Fixmigo</a></li>
-                                <li><a href="#tab2">Kumpramart</a></li>
+                                <li><a href="#tab1" class="active">The Real Upgrade</a></li>
+                                <li><a href="#tab2">Fixmigo</a></li>
+                                <li><a href="#tab3">Kumpramart</a></li>
                             </ul>
                         </div>
                     </div>
                     <div class="col-md-8">
                         <section id="first-tab-group" class="tabgroup">
                             <div id="tab1">
+                                <img src="img/TheRealUpgrade-banner.png" alt="">
+                                <div class="text-content">
+                                    <h4>The Real Upgrade</h4>
+                                    <span><a href="https://youtube.com/@TheRealUpgradeWithPaul" target="_blank">YouTube</a> | <a href="https://facebook.com/TheRealUpgradeWithPaul" target="_blank">Facebook</a> | <a href="https://creators.spotify.com/pod/show/TheRealUpgradeWithPaul" target="_blank">Spotify</a></span>
+                                    <p>
+                                        The Real Upgrade is a purpose-driven, multi-platform project that shares practical guidance on self-improvement, career growth, and mindset building through podcasts, videos, and community content. It empowers people—especially fresh grads and professionals—to gain confidence, find direction, and build meaningful lives. By using digital platforms to make personal and career development accessible to everyone, the project reflects our vision of technology with purpose: uplifting individuals, strengthening communities, and inspiring positive, lasting change.
+                                    </p>
+                                </div>
+                            </div>
+                            <div id="tab2">
                                 <img src="img/fixmigo-socialbanner1.png" alt="">
                                 <div class="text-content">
                                     <h4>Fixmigo</h4>
                                     <span><a href="http://fixmigo.com" target="_blank">www.fixmigo.com</a></span>
-                                    <p>Fixmigo is a Prepaid IT Support platform that utilizes an automated but simplified IT Service Management (ITSM) system.
-                                        The platform connects global customers to highly qualified Independent IT Geeks & Professionals (called techmigo). 
-                                        Fixmigo was initiated out of passion in IT & compassion to hopefully resolve 3 Major Areas of Concern that the recent global crisis has caused - Financially struggling companies with IT expenses, the massive increase in unemployment, and non-techie consumers forced to learn IT.</p>
+                                    <p>Fixmigo is a prepaid IT support platform powered by a simplified, automated ITSM system that connects customers worldwide with skilled independent IT professionals called Techmigos. Designed with a passion for technology and a commitment to helping people, Fixmigo aims to make reliable IT assistance accessible, affordable, and hassle-free for everyone. At the same time, it creates meaningful opportunities for IT experts to earn, grow, and serve clients on their own terms. By bridging the gap between everyday users and trusted tech professionals, Fixmigo reflects our vision of technology with purpose—empowering individuals, supporting livelihoods, and delivering positive, practical impact.</p>
                                 </div>                     
                             </div>
-                            <div id="tab2">
+                            <div id="tab3">
                                 <img src="img/kumpramartPH-banner.png" alt="">
                                 <div class="text-content">
                                     <h4>Kumpramart</h4>
                                     <span><a href="https://kumpramart.com" target="_blank">www.kumpramart.com</a></span>
                                     <p>
-                                        Kumpramart PH is a B2B (Business-to-Business) E-Commerce platform that connects Filipino online resellers or small-medium businesses to legit suppliers. The platform's goals are for Filipinos to earn bigger than less, remove scammers & low-quality products, & provide sellable products.
+                                        Kumpramart PH is a B2B e-commerce platform that connects Filipino online resellers and small to medium businesses with verified, legitimate suppliers. Its goal is to help Filipinos earn more by giving them access to quality, sellable products while eliminating scams and unreliable sources. By creating a safer, more trustworthy digital marketplace, Kumpramart PH supports entrepreneurship, strengthens local livelihoods, and aligns with our vision of using technology with purpose—empowering communities and driving positive, sustainable growth.
                                     </p>
                                 </div>
                             </div>
@@ -338,7 +524,7 @@
                 <div class="col-md-4 col-sm-12">
                     <div class="logo">
                         <a class="logo-ft scroll-top" href="https://paultech.me"><img src="./img/paultech-logo-footer.png"></img></a>
-                        <p>Copyright &copy; 2020 <a href="https://paultech.me">paultech.me</a> 
+                        <p>Copyright &copy; 2020 <a href="https://paultech.me">paultech.me</a>. <br/>DTI-FTEB Permit No. 3649777.
                        </p>
                     </div>
                 </div>
